@@ -38,6 +38,14 @@
         pnpm_11 = pnpmPinned;
         inherit spdxLicenseData;
       };
+      browserTests = pkgs.writeShellApplication {
+        name = "browser-tests";
+        runtimeInputs = [ pkgs.nodejs_24 pkgs.pnpm pkgs.git pkgs.coreutils pkgs.gnugrep ];
+        text = ''
+          export T3_CHROME_HEADLESS_SHELL=${chromeHeadlessShell}
+          ${builtins.readFile ./scripts/browser-tests.sh}
+        '';
+      };
       scrcpyServer = pkgs.callPackage ./package-scrcpy-server.nix { };
       deviceHub = pkgs.callPackage ./package-device-hub.nix { inherit scrcpyServer; };
       seedDeviceHub = pkgs.writeShellScript "t3code-seed-device-hub"
@@ -134,6 +142,14 @@
           type = "app";
           program = "${server}/bin/t3";
           meta = server.meta;
+        };
+        # nix run .#browser-tests -- <checkout> [vp test run args]
+        # nodejs_24 links nixpkgs' ICU 78, where TextDecoder maps windows-1252
+        # 0x80 to the euro sign as the suite expects (older ICU yields U+0080).
+        browser-tests = {
+          type = "app";
+          program = "${browserTests}/bin/browser-tests";
+          meta.description = "Run a T3 Code checkout's vitest browser suite with the Nix headless Chrome";
         };
       };
 
