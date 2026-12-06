@@ -25,17 +25,17 @@
     "t3code-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796103691,
-        "narHash": "sha256-3AFHfAtmpRHO327N67pIy0Zga2s0dt8t8lVm2zmUi10=",
+        "lastModified": 1796590453,
+        "narHash": "sha256-eI0lbedVmuW1Swb1vIZlbknTU4OPGuVHxSsPlwcTQU0=",
         "owner": "PJalv",
         "repo": "t3code",
-        "rev": "584863ded1ccd2dda2a5d8c1b0ea1376cf87d5c9",
+        "rev": "bf1b27370c3c81493b056ac205f2605324544505",
         "type": "github"
       },
       "original": {
         "owner": "PJalv",
         "repo": "t3code",
-        "rev": "584863ded1ccd2dda2a5d8c1b0ea1376cf87d5c9",
+        "rev": "bf1b27370c3c81493b056ac205f2605324544505",
         "type": "github"
       }
     }

@@ -1,10 +1,10 @@
 {
-  "version": "0.1.14-nightly.20261130.5508",
-  "tag": "v0.1.14-nightly.20261130.5508",
-  "publishedAt": "2026-11-30T21:30:13Z",
-  "upstreamRevision": "0f7ae4e8aea9be49497376b6b3494519b5eb8b74",
-  "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261130.5508/T3-Code-Nightly-x86_64.AppImage",
-  "hash": "sha256-B0zw3cnRuZwmorjPRZANhXLnbwFwvWa/aJqigmzMTlA=",
-  "serverUrl": "https://github.com/pingdotgg/t3code/releases/download/v0.1.14-nightly.20261130.5508/t3-0.1.14-nightly.20261130.5508-linux-x64.tar.gz",
-  "serverHash": "sha256-Ti4txVGlOoF68QP3KVcUzzFWUNMwmLobjWr6Tpyap60="
+  "version": "0.1.15-nightly.20261206.5825",
+  "tag": "v0.1.15-nightly.20261206.5825",
+  "publishedAt": "2026-12-06T16:49:19Z",
+  "upstreamRevision": "7e868f3029e508b9a32fcce5a67ccfcd07bdb708",
+  "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15-nightly.20261206.5825/T3-Code-Nightly-x86_64.AppImage",
+  "hash": "sha256-+/rikghujrB5Mt8gUjczi3ukjLKKROauC8BI9farqOg=",
+  "serverUrl": "https://github.com/pingdotgg/t3code/releases/download/v0.1.15-nightly.20261206.5825/t3-0.1.15-nightly.20261206.5825-linux-x64.tar.gz",
+  "serverHash": "sha256-R0IOA5cjU/xj54VBQdMsnfE+6H6VuM460zqTRm7Y46E="
 }

@@ -65,7 +65,7 @@ stdenvNoCC.mkDerivation {
     # Change this only when the lockfile or a vendored tgz changed, and only
     # to a `got:` value CI reproduces: a fetch that drops packages (seen once
     # on a nearly full /) still succeeds and reports a smaller, wrong hash.
-    hash = "sha256-zc+Sucyv4J6dfCl5fQi0OCN13VbqyPQ10bazxksgxzE=";
+    hash = "sha256-OPXVvEXrUAAGMCbUxV2LZJmDP/dyVm5vAejANpCIEEo=";
   }).overrideAttrs (old: {
     # The unpacked pnpm store, the virtual store, pnpm's download cache
     # (HOME) and the installed node_modules are all dead after the fixup
