@@ -26,7 +26,7 @@
       "flake": false,
       "locked": {
         "lastModified": 1796590453,
-        "narHash": "sha256-eI0lbedVmuW1Swb1vIZlbknTU4OPGuVHxSsPlwcTQU0=",
+        "narHash": "sha256-74JBTGYnFevCnQafNcGNlM7IBoMnnqDNrApciguNfk4=",
         "owner": "PJalv",
         "repo": "t3code",
         "rev": "bf1b27370c3c81493b056ac205f2605324544505",
