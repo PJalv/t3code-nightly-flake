@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     t3code-source = {
-      url = "github:PJalv/t3code/bf1b27370c3c81493b056ac205f2605324544505";
+      url = "github:PJalv/t3code/f3713597c85edfbe3c8a01f28d7c9f11df2c422d";
       flake = false;
     };
   };
