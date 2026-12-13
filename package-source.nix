@@ -65,7 +65,7 @@ stdenvNoCC.mkDerivation {
     # Change this only when the lockfile or a vendored tgz changed, and only
     # to a `got:` value CI reproduces: a fetch that drops packages (seen once
     # on a nearly full /) still succeeds and reports a smaller, wrong hash.
-    hash = "sha256-OPXVvEXrUAAGMCbUxV2LZJmDP/dyVm5vAejANpCIEEo=";
+    hash = "sha256-JECEp5KzQYUgE1z2UPo5xsMT+bwCrO1J6KyJSMQRFBw=";
   }).overrideAttrs (old: {
     # The unpacked pnpm store, the virtual store, pnpm's download cache
     # (HOME) and the installed node_modules are all dead after the fixup
@@ -102,7 +102,7 @@ stdenvNoCC.mkDerivation {
   ];
 
   # pnpm executes whatever `packageManager` pins; without this it replaces itself
-  # with pnpm 12.14.0, which is not the version this derivation provides.
+  # with the packageManager pin; the pinned pnpm comes from flake.nix.
   npm_config_manage_package_manager_versions = "false";
   ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";

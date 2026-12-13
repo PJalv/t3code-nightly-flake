@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     t3code-source = {
-      url = "github:PJalv/t3code/62d8577602b6ce32b6969bea889db1ba6a2ef7c9";
+      url = "github:PJalv/t3code/09921125241445a1fa24e98f0f9ab347097114b9";
       flake = false;
     };
   };
@@ -20,12 +20,28 @@
       };
       lib = pkgs.lib;
       source = lib.importJSON ./source.json;
-      # The repo pins packageManager pnpm@12.14.0. pnpm rewrites itself to the
-      # pinned version unless told otherwise, and 12.14.0's npm tarball no longer
-      # ships the `dist/vendor` tree that nixpkgs' pnpm builder unpacks, so it
-      # cannot be packaged here. The pinned nixpkgs pnpm installs the same
-      # lockfile; package-source.nix stops it from self-upgrading first.
-      pnpmPinned = pkgs.pnpm;
+      # The repo pins packageManager pnpm@12.26.0. nixpkgs stops at 12.9.0, which
+      # rejects v0.1.16's lockfile (catalog overrides: ERR_PNPM_OUTDATED_LOCKFILE),
+      # so use pnpm's official static musl release build. package-source.nix stops
+      # pnpm from self-upgrading to the pinned version.
+      pnpmPinned = pkgs.stdenvNoCC.mkDerivation {
+        pname = "pnpm";
+        version = "12.26.0";
+        src = pkgs.fetchurl {
+          url = "https://github.com/pnpm/pnpm/releases/download/v12.26.0/pnpm-linux-x64-musl.tar.gz";
+          hash = "sha256-aaKQvF8QV0usYQhrlpyQL3PZecah2BBwYAupVAjKu+g=";
+        };
+        sourceRoot = ".";
+        dontBuild = true;
+        dontFixup = true;
+        installPhase = ''
+          mkdir -p "$out/lib/pnpm" "$out/bin"
+          cp -r pnpm dist "$out/lib/pnpm/"
+          ln -s "$out/lib/pnpm/pnpm" "$out/bin/pnpm"
+          "$out/bin/pnpm" --version | grep -qx 12.26.0
+        '';
+        passthru = { inherit (pkgs.pnpm) nodejs-slim; };
+      };
       spdxLicenseData = pkgs.fetchFromGitHub {
         owner = "spdx";
         repo = "license-list-data";
@@ -40,7 +56,7 @@
       };
       browserTests = pkgs.writeShellApplication {
         name = "browser-tests";
-        runtimeInputs = [ pkgs.nodejs_24 pkgs.pnpm pkgs.git pkgs.coreutils pkgs.gnugrep ];
+        runtimeInputs = [ pkgs.nodejs_24 pnpmPinned pkgs.git pkgs.coreutils pkgs.gnugrep ];
         text = ''
           export T3_CHROME_HEADLESS_SHELL=${chromeHeadlessShell}
           ${builtins.readFile ./scripts/browser-tests.sh}
