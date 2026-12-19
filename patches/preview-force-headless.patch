@@ -1,8 +1,8 @@
 --- a/apps/server/src/preview/DesktopBrowserChannel.ts
 +++ b/apps/server/src/preview/DesktopBrowserChannel.ts
-@@ -74,7 +74,11 @@ const make = Effect.gen(function* () {
-   const inbound = new Map<string, Queue.Queue<string>>();
-   const writeLock = yield* Semaphore.make(1);
+@@ -261,7 +261,11 @@ const make = Effect.gen(function* () {
+   const inputFd = config.desktopBrowserFd;
+   const controlFd = config.desktopBrowserControlFd;
  
 -  if (inputFd === undefined || controlFd === undefined) {
 +  if (
