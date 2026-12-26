@@ -1,10 +1,10 @@
 {
-  "version": "0.1.17",
-  "tag": "v0.1.17",
-  "publishedAt": "2026-12-19T03:06:50Z",
-  "upstreamRevision": "7d83e0cad934e53da313b1e4e410695d9706669d",
-  "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/T3-Code-x86_64.AppImage",
-  "hash": "sha256-lbiapjqzGdylyBeXUNB9I7j7we4NUGkQHnpAmX6SacQ=",
-  "serverUrl": "https://github.com/pingdotgg/t3code/releases/download/v0.1.17/t3-0.1.17-linux-x64.tar.gz",
-  "serverHash": "sha256-v09ftCfMxE2YD2eIQlL+vI809ZAqwHc0wcrCsrM/My4="
+  "version": "0.1.18",
+  "tag": "v0.1.18",
+  "publishedAt": "2026-12-26T00:39:33Z",
+  "upstreamRevision": "54edf6af83e72fefa86c2977afdd762b9075101c",
+  "url": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-x86_64.AppImage",
+  "hash": "sha256-djVZzTKDLRtku+Kf7s/ayzAKS8UbGieU4XfEWPHB9ow=",
+  "serverUrl": "https://github.com/pingdotgg/t3code/releases/download/v0.1.18/t3-0.1.18-linux-x64.tar.gz",
+  "serverHash": "sha256-8OEXyh/ZMZphYdtDL5nbf1HvJtWeHv213TAB6rl/dbI="
 }
